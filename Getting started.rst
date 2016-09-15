@@ -18,12 +18,12 @@ Optional
 
 Depending on your needs and goals (and depending on the Actions you want to trigger), you might need the following:
 
-* If you want to ban IP addresses using the provided functions in `rig_actions/ipset.py`:
+* If you want to ban IP addresses using the provided *ipset* module:
 
   + `iptables <https://www.netfilter.org/projects/iptables/index.html>`_
   + `ipset <https://www.netfilter.org/projects/ipset/index.html>`_
 
-* If you want to send e-mails using the provided functions in `rig_actions/mail.py`:
+* If you want to send e-mails using the provided *mail* module:
 
   + `smtplibaio >= 1.0.4 <https://github.com/hwmrocker/smtplibaio>`_
 
@@ -40,3 +40,5 @@ Basic knowledge in either (or both) Python and systemd can definitely help, but 
 
 Setting up
 ==========
+
+
