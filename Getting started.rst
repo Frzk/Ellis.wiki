@@ -43,7 +43,7 @@ Setting up
 
 We recommend to install Ellis in its own dedicated environment.
 
-.. code::
+.. code:: sh
 
     $ mkdir -p /path/to/ellis
     $ cd /path/to/ellis
@@ -55,7 +55,7 @@ This should be enough to download Ellis from PyPi_ and install it with its depen
 
 You can check that everything went well by running:
 
-.. code::
+.. code:: sh
 
     (ellis) $ ellis
     There are no valid rules in the config file. Ellis can not run without rules.
@@ -63,5 +63,6 @@ You can check that everything went well by running:
 If that's not the case, some error message should be able to help you.
 
 Once Ellis is installed, you can go on and configure it.
+
 
 .. _Pypi: https://pypi.python.org/
