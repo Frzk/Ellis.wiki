@@ -7,7 +7,7 @@ Softwares
 Required
 ........
 
-Rìg requires a few things to be able to run:
+Ellis requires a few things to be able to run:
 
 * `systemd >= 231 <https://www.freedesktop.org/wiki/Software/systemd/>`_
 * `Python >= 3.5.2 <https://www.python.org/>`_
@@ -30,7 +30,7 @@ Depending on your needs and goals (and depending on the Actions you want to trig
 Skills
 ------
 
-Setting up and configuring Rìg is not very complicated but still requires you to be able to:
+Setting up and configuring Ellis is not very complicated but still requires you to be able to:
 
 * understand and edit a configuration file.
 * gain sudo/root privileges.
