@@ -41,4 +41,23 @@ Basic knowledge in either (or both) Python and systemd can definitely help, but 
 Setting up
 ==========
 
+We recommend to install Ellis in its own dedicated environment.
 
+    $ mkdir -p /path/to/ellis
+    $ cd /path/to/ellis
+    $ virtualenv .
+    $ . bin/activate
+    (ellis) $ pip install ellis
+
+This should be enough to download Ellis from PyPi_ and install it with its dependencies.
+
+You can check that everything went well by running:
+
+    (ellis) $ ellis
+    There are no valid rules in the config file. Ellis can not run without rules.
+
+If that's not the case, some error message should be able to help you.
+
+Once Ellis is installed, you can go on and configure it.
+
+.. _Pypi: https://pypi.python.org/
