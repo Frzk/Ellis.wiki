@@ -1,34 +1,34 @@
+**TL;DR**:
+
+.. code:: sh
+
+    pip install ellis
+
+
 Requirements
 ============
 
-Softwares
----------
+Ellis requires a few things to be able to run.
 
-Required
-........
-
-Ellis requires a few things to be able to run:
+Required softwares
+------------------
 
 * `systemd >= 231 <https://www.freedesktop.org/wiki/Software/systemd/>`_
 * `Python >= 3.5.2 <https://www.python.org/>`_
 * `python-systemd >= 231 <https://github.com/systemd/python-systemd>`_
+* `smtplibaio >= 1.0.4 <https://github.com/hwmrocker/smtplibaio>`_
 
-Optional
-........
+Optional softwares
+------------------
 
 Depending on your needs and goals (and depending on the Actions you want to trigger), you might need the following:
 
 * If you want to ban IP addresses using the provided *ipset* module:
 
-  + `iptables <https://www.netfilter.org/projects/iptables/index.html>`_
   + `ipset <https://www.netfilter.org/projects/ipset/index.html>`_
 
-* If you want to send e-mails using the provided *mail* module:
-
-  + `smtplibaio >= 1.0.4 <https://github.com/hwmrocker/smtplibaio>`_
-
-Skills
-------
+Human skills
+------------
 
 Setting up and configuring Ellis is not very complicated but still requires you to be able to:
 
@@ -38,7 +38,7 @@ Setting up and configuring Ellis is not very complicated but still requires you 
 
 Basic knowledge in either (or both) Python and systemd can definitely help, but is not required.
 
-Setting up
+Installing
 ==========
 
 We recommend to install Ellis in its own dedicated environment.
