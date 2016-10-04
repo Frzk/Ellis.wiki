@@ -148,10 +148,10 @@ About tags
 
 Tags are small regular expressions made available to ease the creation of filters. For now, Ellis supports two tags:
 
-`<IP>`_
+`\<IP\>`_
     Will match any IPv4 or IPv6 address. The validity of the caught IP address **is not checked**. It's up to the Action to check this validity if needed.
 
-`<PORT>`_
+`\<PORT\>`_
     Will match any port number between [1..65534].
 
 For example: ``^Invalid user .* from <IP> port <PORT>.*$``
@@ -193,6 +193,6 @@ FIXME
 
 .. _`ini format`: https://en.wikipedia.org/wiki/INI_file
 .. _`DoS attacks`: https://en.wikipedia.org/wiki/Denial-of-service_attack
-.. _`<IP>`: https://github.com/Frzk/Ellis/blob/master/ellis/filter.py#L44
-.. _`<PORT>`: https://github.com/Frzk/Ellis/blob/master/ellis/filter.py#L46
+.. _`\<IP\>`: https://github.com/Frzk/Ellis/blob/master/ellis/filter.py#L44
+.. _`\<PORT\>`: https://github.com/Frzk/Ellis/blob/master/ellis/filter.py#L46
 
