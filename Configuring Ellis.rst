@@ -6,7 +6,7 @@ The file is written using the `ini format`_.
 Specifying the configuration file location
 ==========================================
 
-You can specify the path to Ellis configuration file by calling Ellis with the `-c` (or `--config`) option:
+You can specify the path to Ellis configuration file by calling Ellis with the ``-c`` (or ``--config``) option:
 
 .. code:: sh
 
@@ -14,15 +14,15 @@ You can specify the path to Ellis configuration file by calling Ellis with the `
 
 If you don't specify a path, Ellis will try to read its configuration from the following defaults locations:
 
-* `/etc/ellis.conf`
-* `/etc/ellis/ellis.conf`
-* `./ellis.conf`
+* ``/etc/ellis.conf``
+* ``/etc/ellis/ellis.conf``
+* ``./ellis.conf``
 
 If none of the above exist, Ellis won't be able to start.
 
 If more than one of these **default** locations exist, the configuration is merged, which can lead to one (or more) section(s) being overriden.
 
-The last location (`./ellis.conf`) takes precedence over the second one, which takes precedence over the first one.
+The last location (``./ellis.conf``) takes precedence over the second one, which takes precedence over the first one.
 
 
 Understanding Rules
@@ -34,28 +34,33 @@ As such, Rules are the most important part of Ellis. It's very important to unde
 
 A Rule is made of 5 *things*:
 
-a **Name**
+**Name**
     An arbitrary name you can chose to identify the Rule.
-    For example: `SSHBan`.
+    
+    For example: ``SSHBan``.
 
-a **Filter**
+**Filter**
     One (or more) regular expression(s) that will be tested against log entries.
     If you need to provide more than one regex, put each one on its own line.
-    For example: `^Invalid user .* from (?P<ip><IP>) port .*$`
+    
+    For example: ``^Invalid user .* from (?P<ip><IP>) port .*$``
 
-an **Action**
+**Action**
     A Python function that will be run when the Rule limit is reached.
-    For example: `ipset.ban(timeout=600)`
+    
+    For example: ``ipset.ban(timeout=600)``
 
-a **Systemd-unit**
+**Systemd-unit**
     The name of the systemd-unit to watch. This allows Ellis to monitor only the needed systemd-units.
     If you don't provide a systemd-unit for all your Rules, Ellis will watch every journald entry, which can lead to poorer performances.
-    If the name of the systemd-unit you provide doesn't end with `.service`, Ellis will try to append it.
-    For example: `sshd.service`
+    If the name of the systemd-unit you provide doesn't end with ``.service``, Ellis will try to append it.
+    
+    For example: ``sshd.service``
 
-a **Limit**
+**Limit**
     Number of matches that Ellis has to reach to trigger the action.
-    For example, if you set the limit to `3`, the action will be triggered only once we get 3 matches.
+    
+    For example, if you set the limit to ``3``, the action will be triggered only once we get 3 matches.
 
 Rule format
 -----------
@@ -82,9 +87,9 @@ Following the previously given examples, an example of a valid Rule definition w
 
 To be comprehensive, let's precise that a Rule:
 
-* **MUST** have a `name`, a `filter` and an `action` ;
-* **SHOULD** have a `systemd-unit` (for better performance) ;
-* **CAN** have a `limit` (defaults to `1` if not provided).
+* **MUST** have a ``name``, a ``filter`` and an ``action`` ;
+* **SHOULD** have a ``systemd-unit`` (for better performance) ;
+* **CAN** have a ``limit`` (defaults to ``1`` if not provided).
 
 This means that this is also a valid Rule definition (not advised though):
 
@@ -130,8 +135,8 @@ Writing filters is the most difficult part of configuring Ellis. It requires a g
 
 Here are a few recommendations:
 
-* Make sure the regex starts with `^` and ends with `$` ;
-* Ensure it is as restrictive as possible (for example, don't put `.*` where `\d+` is sufficient) ;
+* Make sure the regex starts with ``^`` and ends with ``$`` ;
+* Ensure it is as restrictive as possible (for example, don't put ``.*`` where ``\d+`` is sufficient) ;
 * Try to keep it as readable as possible ;
 * Use *tags* (see below) ;
 * Make sure the regex you are writing is not vulnerable to `DoS attacks`_, especially through text injection ;
@@ -143,10 +148,13 @@ About tags
 
 Tags are small regular expressions made available to ease the creation of filters. For now, Ellis supports two tags:
 
-* `<IP>`_   : will match any IPv4 or IPv6 address. The validity of the caught IP address **is not checked**. It's up to the Action to check this validity if needed.
-* `<PORT>`_ : will match any port number between [1..65534].
+`<IP>`_
+    Will match any IPv4 or IPv6 address. The validity of the caught IP address **is not checked**. It's up to the Action to check this validity if needed.
 
-For example: `^Invalid user .* from <IP> port <PORT> .*$`
+`<PORT>`_
+    Will match any port number between [1..65534].
+
+For example: ``^Invalid user .* from <IP> port <PORT>.*$``
 
 About named groups
 ..................
@@ -159,9 +167,9 @@ For example, consider the following filter:
 
     filter = ^Invalid user .* from (?P<ip><IP>) port .*$
 
-We use a named group (`?P<ip>`) with a tag (`<IP>`). This allows us to catch an IP address and store it in a variable called `ip`. Ellis will also make sure the Action can access this variable by passing it as a named argument.
+We use a named group (``?P<ip>``) with a tag (``<IP>``). This allows us to catch an IP address and store it in a variable called ``ip``. Ellis will also make sure the Action can access this variable by passing it as a named argument.
 
-Note that if your Rule has a limit > 1, you **MUST** have at least one named group in your regex. This named group is then used by Ellis as a reference to count matches.
+Note that if your Rule has a Limit bigger than ``1``, you **MUST** have at least one named group in your regex. This named group is then used by Ellis as a reference to count matches.
 
 
 4. Chosing an Action
@@ -184,8 +192,7 @@ FIXME
 
 
 .. _`ini format`: https://en.wikipedia.org/wiki/INI_file
-.. _`this`: FIXME
-.. _`DoS attacks`: FIXME
-.. _`<IP>`: FIXME:linenumber
-.. _`<PORT>`: FIXME:linenumber
+.. _`DoS attacks`: https://en.wikipedia.org/wiki/Denial-of-service_attack
+.. _`<IP>`: https://github.com/Frzk/Ellis/blob/master/ellis/filter.py#L44
+.. _`<PORT>`: https://github.com/Frzk/Ellis/blob/master/ellis/filter.py#L46
 
