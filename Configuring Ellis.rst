@@ -115,23 +115,23 @@ If you are still interested in writing your own Rules, please follow these 5 ste
 1. Chosing a name for your Rule
 -------------------------------
 
-Chosing the good name for your Rule is really up to you. Yet, try to chose something revelant and meaningful. Also be sure not to chose a name already taken by another Rule. Ellis doesn't check that. It will ovewrite the previous Rule (with the same name), which can lead to bad surprises !
+Chosing the good name for your Rule is really up to you. Yet, try to chose something revelant and meaningful. Also be sure not to chose a name already taken by another Rule. Ellis doesn't check that. It will ovewrite the previous Rule, which can obviously lead to bad surprises !
 
 2. Identifying the systemd-unit
 -------------------------------
 
-The very first thing you will need to do is identifying the systemd-unit you want Ellis to monitor. If you don't really know your system setup, the following command will list all active units, and thus should get you started:
+Then you will need to identify the systemd-unit you want Ellis to monitor. If you don't really know your system setup, the following command will list all active units. This should help you:
 
 .. code:: sh
 
     $ systemctl list-units --type=service
 
-It really recommended to specify the systemd-unit parameter for your Rule. If you don't, Ellis will check all journald entries against all filters of all rules, resulting in poor performances.
+It really recommended to specify the ``systemd-unit`` parameter for your Rule. If you don't, Ellis will check all journald entries against all filters of all rules, resulting in poor performances.
     
 3. Writing Filters
 ------------------
 
-Writing filters is the most difficult part of configuring Ellis. It requires a good ability to write valid regular expressions.
+Writing filters is the most difficult part when it comes to configuring Ellis. It requires a good ability to write valid regular expressions.
 
 Here are a few recommendations:
 
@@ -175,20 +175,56 @@ Note that if your Rule has a Limit bigger than ``1``, you **MUST** have at least
 4. Chosing an Action
 --------------------
 
-FIXME
+As we've seen before, Actions are Python functions that are run when the Limit has been reached. Ellis automatically looks in the `ellis_actions` package to see if the function is available. If you want to write your own Actions, please remember to put them there.
+
+Currently, there is no way to get a list of available Actions. That might be added in the future.
+
+To specify an Action, you MUST follow the pattern ``module.function`` so that Ellis knows where to look.
+
+For example, if you want to call the ``ban`` function of the ``ipset`` module, you'd write:
+
+.. code:: ini
+
+    action = ipset.ban
 
 Passing arguments to the Action
 ...............................
 
-FIXME
+Sometimes you may want to call your Action with a specific parameter. For example, if you use the ``ipset.ban`` Action, you may want to specify a timeout after which the banned IP address will be released.
+
+Ellis allows you to do that. Simply follow the pattern ``module.function(arg1='value1', arg2='value2')`` when you specify the Action. ``arg1`` and ``arg2`` will then be passed to the Action.
+
+Of course, you have to make sure the Action knows what to do with these arguments.
+
+For example, the ``ipset.ban`` Action accepts two arguments : ``ip`` and ``timeout``. The ``ip`` argument is logically gathered from the log entry. On the other side, the ``timeout`` argument can't be gathered from the log entry. You have to either specify it or use the default value. If you want the IP address to be banned for say 10 minutes, you'd write:
+
+.. code:: ini
+
+    action = ipset.ban(timeout=600)
+
+Also make sure to **respect the function signature** and name the argument(s) accordingly. For example, as we've seen it before, the ``ipset.ban`` Action accepts two arguments : ``ip`` and ``timeout``. It's useless to call it with an argument called ``whatever``. Worse: this will cause an error and the Action won't be run at all.
+
+Note that an Action that accepts ``**kwargs`` as argument will obviously accept all given arguments. This is the case, for example, of the ``dummy.wait`` Action. This might be useful for devs that want to debug their Action function.
 
 5. Setting a Limit
 ------------------
 
 **This step is optional.**
 
-FIXME
+*TL;DR* : Setting a Limit allows you to define a *fault tolerance*.
 
+The Limit MUST be a number (an integer) strictly greater than zero. Ellis will only run the Rule Action once this Limit is reached. By default, the Limit is set to ``1``, which means the Action will be triggered each time a log entry that matches the Rule Filter is detected.
+
+When the Limit is greater than ``1``, a counter is created and incremented *for each corresponding entry*.
+
+For example, let's say that you plan to ban the IP addresses of clients that fail to log in through SSH. You have the following Filter and Limit:
+
+.. code:: ini
+
+    filter = ^Invalid user .* from (?P<ip><IP>) port <PORT>.*$
+    limit = 3
+
+Notice the named group (``?P<ip><IP>``) ? This means that the counter for the Rule won't be incremented each time a match is found. Instead, Ellis will create and increment a counter for each IP address that has been detected. If the same IP address is detected three times, the Action is run : the IP address is blacklisted. This means someone with the same IP address can attempt to connect three times (and can fail only twice).
 
 
 .. _`ini format`: https://en.wikipedia.org/wiki/INI_file
