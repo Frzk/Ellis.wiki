@@ -16,7 +16,7 @@ Required softwares
 * `systemd >= 231 <https://www.freedesktop.org/wiki/Software/systemd/>`_
 * `Python >= 3.5.2 <https://www.python.org/>`_
 * `python-systemd >= 231 <https://github.com/systemd/python-systemd>`_
-* `smtplibaio >= 1.0.4 <https://github.com/hwmrocker/smtplibaio>`_
+* `smtplibaio >= 2.0.1 <https://github.com/hwmrocker/smtplibaio>`_
 
 Optional softwares
 ------------------
@@ -62,7 +62,7 @@ You can check that everything went well by running:
 
 If that's not the case, some error message should be able to help you.
 
-Once Ellis is installed, you can go on and `configure it`.
+Once Ellis is installed, you can go on and `configure it`_.
 
 
 .. _Pypi: https://pypi.python.org/
