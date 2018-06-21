@@ -1,4 +1,4 @@
-Ellis configuration resides in a single file. This file is divided in several *sections*. In fact, each section represents the configuration of one Rule.
+Ellis configuration resides in a single file. This file is divided in several *sections*. Each section contains the configuration of a *Rule*.
 
 The file is written using the `ini format`_.
 
@@ -12,7 +12,7 @@ You can specify the path to Ellis configuration file by calling Ellis with the `
 
     $ ellis --config /path/to/ellis.conf
 
-If you don't specify a path, Ellis will try to read its configuration from the following defaults locations:
+If you don't specify a path, Ellis will try to read its configuration from the following default locations:
 
 * ``/etc/ellis.conf``
 * ``/etc/ellis/ellis.conf``
@@ -28,7 +28,7 @@ The last location (``./ellis.conf``) takes precedence over the second one, which
 Understanding Rules
 ===================
 
-A Rule is what defines Ellis behavior. Basically, a Rule tells Ellis what to watch, what to do and when to do it.
+A *Rule* is what defines Ellis behavior: it tells Ellis what to watch, what to do and when to do it.
 
 As such, Rules are the most important part of Ellis. It's very important to understand them, and to have them well-written.
 
@@ -60,7 +60,7 @@ A Rule is made of 5 *things*:
 **Limit**
     Number of matches that Ellis has to reach to trigger the action.
     
-    For example, if you set the limit to ``3``, the action will be triggered only once we get 3 matches.
+    For example, if you set the limit to ``3``, the action will be triggered only once Ellis got 3 matches.
 
 Rule format
 -----------
@@ -103,19 +103,19 @@ This means that this is also a valid Rule definition (not advised though):
 Writing Rules
 =============
 
-We plan to ship a bunch of pre-made (and well tested) Rules in the near future so users would only have to run the following to get a good starting point.
+We plan to ship a bunch of pre-made (and well tested) Rules in the near future so users would only have to run the following to get a good starting point:
 
 .. code:: sh
 
-    $ cat rules_repo/SSHBan.rule >> /path/to/ellis.conf
-    $ cat rules/repo/SASL.rule >> /path/to/ellis.conf
+    $ cat ellis_rules/SSHBan.rule >> /path/to/ellis.conf
+    $ cat ellis_rules/SASL.rule >> /path/to/ellis.conf
 
 If you are still interested in writing your own Rules, please follow these 5 steps:
 
 1. Chosing a name for your Rule
 -------------------------------
 
-Chosing the good name for your Rule is really up to you. Yet, try to chose something revelant and meaningful. Also be sure not to chose a name already taken by another Rule. Ellis doesn't check that. It will ovewrite the previous Rule, which can obviously lead to bad surprises !
+Chosing the good name for your Rule is really up to you. Yet, try to chose something revelant and meaningful. Also be sure not to chose a name already taken by another Rule. Ellis doesn't check that. It will overwrite the previous Rule, which can lead to bad surprises !
 
 2. Identifying the systemd-unit
 -------------------------------
@@ -175,7 +175,7 @@ Note that if your Rule has a Limit bigger than ``1``, you **MUST** have at least
 4. Chosing an Action
 --------------------
 
-As we've seen before, Actions are Python functions that are run when the Limit has been reached. Ellis automatically looks in the `ellis_actions` package to see if the function is available. If you want to write your own Actions, please remember to put them there.
+As we've seen before, Actions are Python functions that Ellis are run when the Limit has been reached. Ellis automatically looks in the `ellis_actions` package to see if the function is available. If you want to write your own Actions, please remember to put them there.
 
 Currently, there is no way to get a list of available Actions. That might be added in the future.
 
