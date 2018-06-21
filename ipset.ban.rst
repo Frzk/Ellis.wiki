@@ -1,7 +1,7 @@
 Overview
 ========
 
-The **``ipset.ban``** Action allows you to add IP addresses in an ipset.
+The ``ipset.ban`` Action allows you to add IP addresses in an ipset.
 Combined with a firewall that has the ability to read ipsets and the
 appropriate rules, this allow you to block some hosts, based on their IP
 addresses.
@@ -48,5 +48,5 @@ Let's say:
 
 
 
-.. _`dedicated guide`: Using ipset.rst
-.. _`Filter named group(s)`: Configuring Ellis.rst#about-named-groups
+.. _`dedicated guide`: https://github.com/Frzk/Ellis/wiki/Using-ipset
+.. _`Filter named group(s)`: https://github.com/Frzk/Ellis/wiki/Configuring-Ellis#about-named-groups

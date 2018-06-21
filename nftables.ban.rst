@@ -1,7 +1,7 @@
 Overview
 =========
 
-The **``nftables.ban``** Action allows you to add IP addresses in a nftables named set.
+The ``nftables.ban`` Action allows you to add IP addresses in an nftables named set.
 Combined with the appropriate nftables rules, this allow you to block some hosts, based on their IP addresses.
 
 For further help, you can read our `dedicated guide`_.
@@ -52,5 +52,5 @@ You could add a Rule like this one to your Ellis configuration file:
 
 
 
-.. _`dedicated guide`: Using nftables.rst
-.. _`Filter named group(s)`: Configuring Ellis.rst#about-named-groups
+.. _`dedicated guide`: https://github.com/Frzk/Ellis/wiki/Using-nftables
+.. _`Filter named group(s)`: https://github.com/Frzk/Ellis/wiki/Configuring-Ellis#about-named-groups

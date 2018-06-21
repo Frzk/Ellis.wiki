@@ -80,4 +80,4 @@ Or add the following lines in the appropriate part of your nftables configuratio
 
 
 .. _`nftables`: https://netfilter.org/projects/nftables/ 
-.. _`nftables.ban Action`: nftables.ban.rst
+.. _`nftables.ban Action`: https://github.com/Frzk/Ellis/wiki/nftables.ban

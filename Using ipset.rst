@@ -98,4 +98,4 @@ And finally restart iptables:
 
 
 .. _`ipset`: http://ipset.netfilter.org/
-.. _`ipset.ban Action`: ipset.ban.rst
+.. _`ipset.ban Action`: https://github.com/Frzk/Ellis/wiki/ipset.ban
